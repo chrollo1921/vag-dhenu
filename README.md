@@ -62,6 +62,33 @@ Then open http://localhost:8501. The sidebar's **Setup check** shows anything th
 loads the model (and fetches the BigVGAN base and vocos configs from Hugging Face once), which takes a minute;
 later renders reuse the loaded model.
 
+## Run on a free cloud GPU
+
+No NVIDIA GPU? These notebooks set everything up on a free GPU, where a verse takes seconds instead of minutes:
+
+| | |
+|---|---|
+| [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chrollo1921/vag-dhenu/blob/main/notebooks/colab.ipynb) | **Google Colab**, free T4 GPU for a few hours a session. Choose *Runtime → Change runtime type → T4 GPU* first. |
+| [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/chrollo1921/vag-dhenu/blob/main/notebooks/kaggle.ipynb) | **Kaggle**, about 30 free GPU hours a week. Turn on *Accelerator → GPU* and *Internet* in the notebook settings (needs a phone-verified account). |
+
+Each notebook installs the app in a Python 3.10 environment, downloads the weights (5–8 minutes, once per
+session), and then lets you either:
+
+- **open the web app** through a temporary public `https://….trycloudflare.com` link (`scripts/serve_public.sh`;
+  anyone with the link can use it while the notebook runs), or
+- **render in the notebook**: paste verses or pick a `.txt`/PDF, then play the results and download a zip.
+
+The same two scripts work on any Linux GPU machine, for example a Lightning AI Studio terminal:
+`bash scripts/setup.sh`, then `bash scripts/serve_public.sh`, or render without the UI:
+
+```bash
+python scripts/render.py verses.txt                        # outputs/verses/: one file per verse, full recitation, zip
+python scripts/render.py book.pdf --pages 3-10 --quality good --format mp3
+python scripts/render.py --help
+```
+
+Cloud machines are wiped when the session ends, so download your audio before you close it.
+
 ## Tips
 
 - **PDFs**: PDFs with real Unicode text work best. Scanned PDFs have no text layer: run OCR first (for example
