@@ -56,12 +56,16 @@ case "$TORCH" in
     (cd third_party/vagdhenu && $PY -m pip install -q -r requirements-mlx.txt huggingface_hub && bash scripts/setup_mlx.sh)
     ;;
   cu121)
-    $PY -m pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121
     $PY -m pip install -q -r third_party/vagdhenu/requirements.txt
+    # IndicF5 / x-transformers pull in a newer torch, whose torchaudio.load needs TorchCodec and
+    # breaks the renderer. Re-pin the validated torch AFTER the upstream requirements.
+    $PY -m pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121
     ;;
   cpu)
-    $PY -m pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu
     $PY -m pip install -q -r third_party/vagdhenu/requirements.txt
+    # IndicF5 / x-transformers pull in a newer torch, whose torchaudio.load needs TorchCodec and
+    # breaks the renderer. Re-pin the validated torch AFTER the upstream requirements.
+    $PY -m pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu
     ;;
   *) echo "✗ unknown TORCH=$TORCH (use cu121, cpu or mlx)"; exit 1 ;;
 esac
